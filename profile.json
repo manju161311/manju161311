@@ -1,0 +1,14 @@
+{
+  "name": "Manju",
+  "title": "Full-Stack AI Developer",
+  "line": ["I build AI agents and the web apps", "people use them through."],
+  "graph": ["Plan", "Tools", "Model", "Answer"],
+  "stack": {
+    "AI": ["LangGraph", "Anthropic", "Groq", "Ollama", "scikit-learn", "Pandas"],
+    "Web": ["React", "Next.js", "Node.js", "FastAPI", "Django", "Flask"],
+    "Data": ["PostgreSQL", "MySQL", "MongoDB"],
+    "Languages": ["Python", "JavaScript"],
+    "Shipping": ["Docker", "Linux", "Vercel", "Railway"]
+  },
+  "buttons": {"email": "Email me", "linkedin": "Connect on LinkedIn"}
+}

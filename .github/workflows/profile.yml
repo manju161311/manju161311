@@ -1,0 +1,33 @@
+name: Build profile
+
+on:
+  push:
+    branches: [main]
+    paths: [profile.json, "scripts/**", ".github/workflows/profile.yml"]
+  schedule:
+    - cron: "40 1 * * *" # 7:10 AM India time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw the images
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/build.py
+      - name: Save them if they changed
+        run: |
+          git add assets scripts/icons.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh profile images"
+          git push
